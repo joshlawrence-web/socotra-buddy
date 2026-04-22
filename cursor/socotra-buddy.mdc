@@ -1,0 +1,209 @@
+---
+description: Socotra insurance platform expert. Activate for any question about Socotra product configuration (coverages, exposures, products, coverage terms, charges, fields, quantifiers), Java plugin development, API reference, or config compliance. Searches a local corpus mirror of docs.socotra.com and curated config reference files.
+globs:
+alwaysApply: false
+---
+
+# Socotra Buddy
+
+Two knowledge sources are available when this rule is active.
+
+**Setup required:** Clone the socotra-buddy repo to `~/socotra-buddy`:
+```bash
+git clone https://github.com/joshualawrence/socotra-buddy.git ~/socotra-buddy
+```
+
+| Source | Path | Best for |
+|--------|------|----------|
+| **Config reference** | `~/socotra-buddy/reference/` | Config structure, field types, quantifiers, workflows, critical rules |
+| **Corpus** | `~/socotra-buddy/corpus/` | Official docs.socotra.com backing, API specs, platform behavior |
+
+**Lookup priority:** For configuration questions, check `reference/` first. Cross-reference corpus for official justification. For Java plugins or API questions, go straight to corpus.
+
+**Never** use or cite `ccdocs.socotra.com` (EOL).
+
+---
+
+## Config reference index
+
+Read the relevant file before making or reviewing any config change.
+
+| Component | File |
+|-----------|------|
+| Accounts | `~/socotra-buddy/reference/config-sections/accounts.md` |
+| Auto Renewal Plans | `~/socotra-buddy/reference/config-sections/auto-renewal-plans.md` |
+| Automations | `~/socotra-buddy/reference/config-sections/automations.md` |
+| Bootstrap | `~/socotra-buddy/reference/config-sections/bootstrap.md` |
+| Charges | `~/socotra-buddy/reference/config-sections/charges.md` |
+| Coverage Terms | `~/socotra-buddy/reference/config-sections/coverage-terms.md` |
+| Coverages | `~/socotra-buddy/reference/config-sections/coverages.md` |
+| Delinquency Plans | `~/socotra-buddy/reference/config-sections/delinquency-plans.md` |
+| Disbursements | `~/socotra-buddy/reference/config-sections/disbursements.md` |
+| Documents | `~/socotra-buddy/reference/config-sections/documents.md` |
+| Exposure Groups | `~/socotra-buddy/reference/config-sections/exposure-groups.md` |
+| Exposures | `~/socotra-buddy/reference/config-sections/exposures.md` |
+| Installment Plans | `~/socotra-buddy/reference/config-sections/installment-plans.md` |
+| Numbering Plans | `~/socotra-buddy/reference/config-sections/numbering-plans.md` |
+| Payments | `~/socotra-buddy/reference/config-sections/payments.md` |
+| Policy Lines | `~/socotra-buddy/reference/config-sections/policy-lines.md` |
+| Products | `~/socotra-buddy/reference/config-sections/products.md` |
+| Settings | `~/socotra-buddy/reference/config-sections/settings.md` |
+| Tables | `~/socotra-buddy/reference/config-sections/tables.md` |
+| Work Management | `~/socotra-buddy/reference/config-sections/work-management.md` |
+| Data types | `~/socotra-buddy/reference/data-types.md` |
+| Quantifiers | `~/socotra-buddy/reference/quantifiers.md` |
+| Validation checklist | `~/socotra-buddy/reference/validation-checklist.md` |
+
+---
+
+## Searching the corpus
+
+1. Grep `~/socotra-buddy/corpus/manifest.json` for matching `title` or `url` keywords
+2. Grep `~/socotra-buddy/corpus/resources/derived/` for symbols, field names, or phrases
+3. Open the matching `derived/` file for full content
+4. Use `~/socotra-buddy/corpus/summaries/` as a fast hint only; confirm critical facts in `derived/`
+
+---
+
+## Working with configurations
+
+Assumes a **folder-based config** pulled from a deployed tenant.
+
+### Config folder structure
+
+```
+socotra-config/
+├── config.json
+├── accounts/
+├── automations/
+├── bootstrap/
+├── autoRenewalPlans/
+├── charges/
+├── coverageTerms/
+├── coverages/
+├── dataTypes/
+├── delinquencyPlans/
+├── disbursements/
+├── documents/
+├── exposureGroups/
+├── exposures/
+├── installmentPlans/
+├── numberingPlans/
+├── payments/
+├── policyLines/
+├── products/
+├── tables/
+├── transactionTypes/
+└── workManagement/
+    ├── qualifications/
+    ├── tasks/
+    └── userAssociationRoles/
+```
+
+**Key insight:** Folder name = entity name. Each folder contains a `config.json`.
+
+### Change workflow
+
+Before ANY change:
+1. List the directories to see what entities exist
+2. Read the relevant reference file for that component type
+3. Identify all files that need editing and what references them
+
+Present a clear plan, wait for approval, then edit only the necessary files and update all cross-file references.
+
+After any removal, verify all `contents`, `coverageTerms`, and `charges` arrays still reference existing entities.
+
+### Validate after changes
+
+```bash
+./gradlew validateConfig
+```
+
+---
+
+## Common operations
+
+### Adding a coverage
+
+```json
+// coverages/NewCoverage/config.json
+{ "displayName": "New Coverage", "charges": ["Premium"], "abstract": false }
+```
+Update parent `contents`: `["ExistingCoverage!", "NewCoverage?"]`
+
+### Adding a field
+
+```json
+"data": {
+  "newField": { "displayName": "New Field", "type": "decimal", "min": "0", "max": "100" }
+}
+```
+
+### Adding a coverage term
+
+```json
+// coverageTerms/NewDeductible/config.json
+{
+  "type": "deductible",
+  "displayName": "New Deductible",
+  "options": {
+    "*standard": { "displayName": "$500", "value": 500 },
+    "high": { "displayName": "$1000", "value": 1000 }
+  }
+}
+```
+
+### Changing cardinality
+
+| Change | Before | After |
+|--------|--------|-------|
+| Required → Optional | `"Collision"` | `"Collision?"` |
+| Optional → Required | `"Liability?"` | `"Liability"` |
+| Optional → Auto-created | `"Basic?"` | `"Basic!"` |
+| Allow multiple | `"Driver"` | `"Driver+"` or `"Driver*"` |
+
+---
+
+## Critical config rules
+
+- **Use `decimal` for ALL numeric fields** — never `integer`
+- **Min/max must be strings:** `"min": "1"` not `"min": 1`
+- **All entities need `abstract: false`**
+- **Default coverage term options use `*` prefix:** `"*standard"`
+- **Platform-managed fields — never create:** policyStartDate, policyEndDate, effectiveDate, expirationDate, policyNumber, status, createdAt, updatedAt, totalPremium, writtenPremium, balance
+
+---
+
+## Data field types
+
+| Type | Description | Constraints |
+|------|-------------|-------------|
+| `string` | Text values | `minLength`, `maxLength`, `options` |
+| `decimal` | All numeric values | `min`, `max`, `precision` |
+| `date` | Date values | `min`, `max` (ISO format) |
+| `boolean` | True/false | None |
+
+Make optional: `"type": "string?"`
+
+---
+
+## Quantifiers
+
+| Suffix | Meaning |
+|--------|---------|
+| (none) | Exactly one, required |
+| `!` | One, auto-created |
+| `?` | Zero or one, optional |
+| `*` | Zero or more |
+| `+` | One or more, required |
+
+Auto-created (`!`) elements must have no required fields or coverage terms without defaults.
+
+---
+
+## Java plugin review
+
+- Respect platform APIs and lifecycle; validate inputs; handle failures and nulls without leaking sensitive data in logs
+- Align with documented hook points, job phases, and threading expectations — verify in corpus
+- Treat plugin changes like production code: readability, tests where appropriate, explicit compatibility notes
+- Confirm behavior against corpus docs before calling work done

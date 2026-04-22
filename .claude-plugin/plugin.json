@@ -1,0 +1,11 @@
+{
+  "name": "socotra-buddy",
+  "version": "0.1.0",
+  "description": "Grounded answers from a bundled mirror of docs.socotra.com — configuration guidance, Java plugin review, and API reference without leaving your editor.",
+  "author": {
+    "name": "Josh Lawrence",
+    "email": "josh.lawrence@socotra.com"
+  },
+  "keywords": ["socotra", "insurance", "configuration", "plugins", "docs"],
+  "repository": "https://github.com/joshualawrence/socotra-buddy"
+}
