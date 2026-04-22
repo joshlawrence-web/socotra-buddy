@@ -16,10 +16,10 @@ The AI knows to check the config reference first for hands-on config work, and f
 ### Claude Code
 
 ```bash
-claude plugin install https://github.com/joshualawrence/socotra-buddy/releases/latest/download/socotra-buddy.plugin
+claude plugin install https://github.com/joshlawrence-web/socotra-buddy/releases/latest/download/socotra-buddy.plugin
 ```
 
-Or download `socotra-buddy.plugin` from [Releases](https://github.com/joshualawrence/socotra-buddy/releases) and run:
+Or download `socotra-buddy.plugin` from [Releases](https://github.com/joshlawrence-web/socotra-buddy/releases) and run:
 
 ```bash
 claude plugin install ./socotra-buddy.plugin
@@ -27,14 +27,14 @@ claude plugin install ./socotra-buddy.plugin
 
 ### Claude Cowork
 
-1. Download `socotra-buddy.plugin` from [Releases](https://github.com/joshualawrence/socotra-buddy/releases)
+1. Download `socotra-buddy.plugin` from [Releases](https://github.com/joshlawrence-web/socotra-buddy/releases)
 2. Drag the `.plugin` file into the Cowork chat, or go to **Settings → Plugins → Install from file**
 
 ### Cursor
 
 1. Clone this repo to `~/socotra-buddy`:
    ```bash
-   git clone https://github.com/joshualawrence/socotra-buddy.git ~/socotra-buddy
+   git clone https://github.com/joshlawrence-web/socotra-buddy.git ~/socotra-buddy
    ```
 2. Copy the rule file into your project:
    ```bash

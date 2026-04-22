@@ -10,7 +10,7 @@ Two knowledge sources are available when this rule is active.
 
 **Setup required:** Clone the socotra-buddy repo to `~/socotra-buddy`:
 ```bash
-git clone https://github.com/joshualawrence/socotra-buddy.git ~/socotra-buddy
+git clone https://github.com/joshlawrence-web/socotra-buddy.git ~/socotra-buddy
 ```
 
 | Source | Path | Best for |
